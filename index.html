@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Finder</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Scholarship Finder 🎓</h1>
+        <form method="POST">
+            <label>Class:</label>
+            <input type="text" name="class" placeholder="e.g. 10, 12, UG" required>
+
+            <label>Annual Income:</label>
+            <input type="number" name="income" placeholder="e.g. 150000" required>
+
+            <label>State:</label>
+            <input type="text" name="state" placeholder="e.g. Tamil Nadu" required>
+
+            <button type="submit">Find Scholarships</button>
+        </form>
+
+        {% if scholarships %}
+            <h2>Available Scholarships:</h2>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Eligibility</th>
+                    <th>Income Limit</th>
+                    <th>State</th>
+                    <th>Last Date</th>
+                    <th>Link</th>
+                </tr>
+                {% for s in scholarships %}
+                <tr>
+                    <td>{{ s['Scholarship Name'] }}</td>
+                    <td>{{ s['Eligibility Class'] }}</td>
+                    <td>{{ s['Income Limit'] }}</td>
+                    <td>{{ s['State'] }}</td>
+                    <td>{{ s['Last Date'] }}</td>
+                    <td><a href="{{ s['Link'] }}" target="_blank">Apply</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    </div>
+</body>
+</html>
